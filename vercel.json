@@ -1,6 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
-  "crons": [{ "path": "/api/keep-alive", "schedule": "0 3 */4 * *" }]
+  "rewrites": [
+    {
+      "source": "/sb/:path*",
+      "destination": "https://akjjjhirlphdethilpgg.supabase.co/:path*"
+    },
+    {
+      "source": "/((?!api/|sb/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/keep-alive",
+      "schedule": "0 3 */4 * *"
+    }
+  ]
 }

@@ -161,6 +161,7 @@ npm run dev                   # http://localhost:5173
 | `VITE_SUPABASE_URL` | app | Project URL, e.g. `https://abcd.supabase.co` |
 | `VITE_SUPABASE_ANON_KEY` | app | The **anon** (or publishable) key. Safe in a browser; RLS protects the data |
 | `VITE_DEMO_EMAIL`, `VITE_DEMO_PASSWORD` | app, keep-alive | Optional read-only demo account: shown on the sign-in page, and used by the keep-alive job |
+| `VITE_SUPABASE_PROXY` | app (Vercel only) | `/sb`: the browser calls Supabase through the site's own domain (see Deployment) |
 | `CRON_SECRET` | keep-alive (Vercel only) | Any long random string; Vercel Cron sends it, other callers are refused |
 | `SUPABASE_DB_URL` | `npm run db:setup` only | Session pooler connection string. Never exposed to the browser. URL-encode special characters in the password (`@` → `%40`) |
 
@@ -183,6 +184,11 @@ npx vercel deploy --prod
 `vercel.json` rewrites every route except `/api/*` to `index.html`, so deep links such as
 `/fleet/<vehicle>/trips/<trip>` survive a refresh, and `.vercelignore` keeps `.env.local` and
 other local files out of the upload. The database URL and password are never configured on the host.
+
+**Supabase through the site's own domain.** Some Indian ISPs and browser blockers refuse
+`*.supabase.co`, which shows up as "Failed to fetch" on sign-in. In production `vercel.json`
+forwards `/sb/*` to the Supabase project, and `VITE_SUPABASE_PROXY=/sb` points the client there,
+so the browser only ever talks to the site itself. Locally the client calls Supabase directly.
 
 **Keep-alive.** Supabase pauses a free project after a week without traffic, and the first visit
 afterwards fails with "Failed to fetch" until it wakes. A Vercel Cron job
