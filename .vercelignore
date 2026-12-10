@@ -1,0 +1,8 @@
+# Never upload secrets or local artefacts to the host.
+.env
+.env.*
+!.env.example
+node_modules
+dist
+ai-logs
+supabase/seed.sql

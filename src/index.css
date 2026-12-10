@@ -1,0 +1,353 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Values follow Apple's Human Interface Guidelines: system colours with
+ * light and dark variants, label/fill/separator hierarchies, and translucent "materials"
+ * for anything that floats above the map.
+ */
+/* `inline` makes utilities read the variables where they're used, so a `.dark` subtree
+   (like the always-dark sign-in screen) gets dark values even inside a light page. */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-label: var(--label);
+  --color-label-2: var(--label-2);
+  --color-label-3: var(--label-3);
+  --color-hairline: var(--hairline);
+  --color-fill: var(--fill);
+  --color-fill-2: var(--fill-2);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-thumb: var(--thumb);
+
+  --color-accent: var(--accent);
+  --color-moving: var(--moving);
+  --color-moving-ink: var(--moving-ink);
+  --color-idle: var(--idle);
+  --color-idle-ink: var(--idle-ink);
+  --color-parked: var(--parked);
+  --color-parked-ink: var(--parked-ink);
+  --color-offline: var(--offline);
+  --color-critical: var(--critical);
+  --color-critical-ink: var(--critical-ink);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+}
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --animate-pulse-ring: pulse-ring 2s var(--ease-apple) infinite;
+  --animate-panel-in: panel-in 420ms var(--ease-apple) both;
+  --animate-sheet-in: sheet-in 460ms var(--ease-apple) both;
+  --animate-fade-in: fade-in 240ms ease-out both;
+  --animate-pop-in: pop-in 220ms var(--ease-apple) both;
+  --animate-content-in: content-in 360ms var(--ease-apple) both;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-focus-ping: focus-ping 1.6s var(--ease-apple) 2 both;
+
+  @keyframes pulse-ring {
+    0% { transform: scale(0.85); opacity: 0.55; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+  @keyframes panel-in {
+    from { opacity: 0; transform: translateX(16px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes sheet-in {
+    from { transform: translateY(24px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes content-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+  }
+  @keyframes focus-ping {
+    0% { transform: scale(0.4); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+:root {
+  --canvas: #eceef2;
+  --label: #1d1d1f;
+  --label-2: rgb(60 60 67 / 0.64);
+  --label-3: rgb(60 60 67 / 0.4);
+  --hairline: rgb(60 60 67 / 0.13);
+  --fill: rgb(118 118 128 / 0.12);
+  --fill-2: rgb(118 118 128 / 0.07);
+  --surface: rgb(255 255 255 / 0.5);
+  --surface-strong: rgb(255 255 255 / 0.68);
+  --edge: rgb(255 255 255 / 0.75);
+  --thumb: #ffffff;
+
+  --glass: rgb(246 246 249 / 0.7);
+  --glass-border: rgb(255 255 255 / 0.65);
+  --glass-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 12px 40px -12px rgb(15 23 42 / 0.28), 0 2px 6px rgb(15 23 42 / 0.06);
+
+  --accent: #3b47f0;
+  --moving: #34c759;
+  --moving-ink: #248a3d;
+  --idle: #ffb800;
+  --idle-ink: #a35c00;
+  --parked: #8e8e93;
+  --parked-ink: #636366;
+  --offline: #c7c7cc;
+  --critical: #ff3b30;
+  --critical-ink: #d70015;
+  --warning: #ff9500;
+  --warning-ink: #c93400;
+}
+
+.dark {
+  --canvas: #0c0c0e;
+  --label: #f5f5f7;
+  --label-2: rgb(235 235 245 / 0.62);
+  --label-3: rgb(235 235 245 / 0.34);
+  --hairline: rgb(255 255 255 / 0.09);
+  --fill: rgb(118 118 128 / 0.26);
+  --fill-2: rgb(118 118 128 / 0.14);
+  --surface: rgb(255 255 255 / 0.05);
+  --surface-strong: rgb(255 255 255 / 0.075);
+  --edge: rgb(255 255 255 / 0.08);
+  --thumb: #636366;
+
+  --glass: rgb(28 28 30 / 0.66);
+  --glass-border: rgb(255 255 255 / 0.08);
+  --glass-shadow: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 16px 48px -12px rgb(0 0 0 / 0.65), 0 2px 8px rgb(0 0 0 / 0.3);
+
+  --accent: #6d78ff;
+  --moving: #30d158;
+  --moving-ink: #30d158;
+  --idle: #ffd60a;
+  --idle-ink: #ffd60a;
+  --parked: #98989d;
+  --parked-ink: #aeaeb2;
+  --offline: #48484a;
+  --critical: #ff453a;
+  --critical-ink: #ff6961;
+  --warning: #ff9f0a;
+  --warning-ink: #ffb340;
+}
+
+/* Theme switches reveal the new theme in a growing circle (see lib/theme.ts). */
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* Phones and low-power devices: a quick cross-fade instead of the circle. */
+html[data-theme-transition='quick']::view-transition-old(root) {
+  animation: fade-out 180ms ease both;
+}
+html[data-theme-transition='quick']::view-transition-new(root) {
+  animation: fade-in 180ms ease both;
+}
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+
+/* Primary action: a charcoal button with a fine top highlight (white in dark mode). */
+@layer components {
+  .btn-primary {
+    background: linear-gradient(180deg, #3d3e44 0%, #1d1e22 100%);
+    color: #ffffff;
+    border: 1px solid #0c0d10;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.16),
+      0 1px 2px rgb(0 0 0 / 0.18),
+      0 8px 18px -8px rgb(0 0 0 / 0.5);
+    transition:
+      filter 200ms ease,
+      transform 150ms ease,
+      box-shadow 200ms ease,
+      opacity 200ms ease;
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.18);
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+  .btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .dark .btn-primary {
+    background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+    color: #0a0a0b;
+    border-color: #d4d4d8;
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 1px 2px rgb(0 0 0 / 0.4),
+      0 8px 18px -8px rgb(0 0 0 / 0.7);
+  }
+  .dark .btn-primary:hover:not(:disabled) {
+    filter: brightness(0.94);
+  }
+  /* Same construction in the brand blue, for primary actions inside the app. */
+  .btn-accent {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, white) 0%, var(--accent) 100%);
+    color: #ffffff;
+    border: 1px solid color-mix(in srgb, var(--accent) 70%, black);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.25),
+      0 1px 2px rgb(0 0 0 / 0.15),
+      0 8px 18px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+    transition: filter 200ms ease, transform 150ms ease;
+  }
+  .btn-accent:hover {
+    filter: brightness(1.08);
+  }
+  .btn-accent:active {
+    transform: scale(0.99);
+  }
+}
+
+/* Inner glass cards: a hairline light edge on top, a soft shadow below. */
+@utility glass-edge {
+  box-shadow:
+    inset 0 1px 0 var(--edge),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+/* Children enter one after another (the first twelve; the rest arrive with the last). */
+@layer components {
+  .stagger > * {
+    animation: content-in 420ms var(--ease-apple) both;
+  }
+  .stagger > :nth-child(1) { animation-delay: 0ms; }
+  .stagger > :nth-child(2) { animation-delay: 35ms; }
+  .stagger > :nth-child(3) { animation-delay: 70ms; }
+  .stagger > :nth-child(4) { animation-delay: 105ms; }
+  .stagger > :nth-child(5) { animation-delay: 140ms; }
+  .stagger > :nth-child(6) { animation-delay: 175ms; }
+  .stagger > :nth-child(7) { animation-delay: 210ms; }
+  .stagger > :nth-child(8) { animation-delay: 245ms; }
+  .stagger > :nth-child(9) { animation-delay: 280ms; }
+  .stagger > :nth-child(10) { animation-delay: 315ms; }
+  .stagger > :nth-child(11) { animation-delay: 350ms; }
+  .stagger > :nth-child(12) { animation-delay: 385ms; }
+  .stagger > :nth-child(n + 13) { animation-delay: 420ms; }
+}
+
+/* Route changes (sign in / sign out) cross-fade with a slight zoom. */
+@keyframes route-out { to { opacity: 0; transform: scale(0.985); } }
+@keyframes route-in { from { opacity: 0; transform: scale(1.015); } }
+html:not([data-theme-transition])::view-transition-old(root) { animation: route-out 260ms ease both; }
+html:not([data-theme-transition])::view-transition-new(root) { animation: route-in 360ms var(--ease-apple) both; }
+
+/* Metallic headings. Bottom padding keeps descenders inside the clipped background. */
+@layer components {
+  .text-metal,
+  .text-silver {
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.08em;
+  }
+  .text-metal {
+    background-image: linear-gradient(180deg, #4a4c54 0%, #16171b 52%, #50525a 100%);
+  }
+  .dark .text-metal,
+  .text-silver {
+    background-image: linear-gradient(180deg, #ffffff 0%, #e4e4e8 38%, #a1a1aa 100%);
+  }
+}
+
+/* Dark basemap: the light map, inverted with hues preserved. Applied by CSS, it switches in the
+   same frame as the rest of the page and needs no second map style. */
+.dark .maplibregl-canvas {
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.9) contrast(0.92) saturate(1.1);
+}
+
+/* Frosted material for everything that floats over the map. */
+@utility glass {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0) 45%), var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  @media (max-width: 1023px) {
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+  }
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--fill) transparent;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-label antialiased;
+    letter-spacing: -0.006em;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  /* Tailwind v4 leaves buttons on the default arrow; everything clickable shows the hand. */
+  button:not(:disabled),
+  [role='button'],
+  [role='radio'],
+  [role='tab'],
+  a[href],
+  summary,
+  select,
+  label:has(input:not(:disabled)),
+  input[type='checkbox']:not(:disabled) {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+.maplibregl-ctrl-attrib {
+  @apply rounded-full! bg-white/60! text-[10px]! backdrop-blur-md dark:bg-black/40! dark:text-white/60!;
+}
+.maplibregl-ctrl-attrib a {
+  @apply dark:text-white/70!;
+}
